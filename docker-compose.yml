@@ -1,0 +1,12 @@
+# docker-compose.yml
+services:
+  rabbit:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672" # AMQ
+      - "15672:15672" # UI http://localhost:15672, user: dev / pass: dev
+    environment:
+      RABBITMQ_DEFAULT_USER: dev
+      RABBITMQ_DEFAULT_PASS: dev
+      # Use bytes for disk_free_limit to avoid syntax errors (50MB ≈ 50,000,000 bytes)
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit disk_free_limit 50000000"
